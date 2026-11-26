@@ -1,0 +1,50 @@
+{
+  "name": "adpost4u-desktop-automation",
+  "version": "1.0.0",
+  "description": "Desktop automation for Adpost4u classified listings (Electron + React + Playwright + MongoDB)",
+  "main": "electron/main.js",
+  "author": "Your Name",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n VITE,ELECTRON -c blue,green \"npm:dev:frontend\" \"npm:dev:electron\"",
+    "dev:frontend": "vite",
+    "dev:electron": "wait-on tcp:127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .",
+    "build:frontend": "vite build",
+    "start": "npm run build:frontend && electron .",
+    "check": "node scripts/check-setup.js",
+    "browsers:bundle": "cross-env PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium",
+    "dist": "npm run build:frontend && npm run browsers:bundle && electron-builder --win nsis",
+    "pack": "npm run build:frontend && npm run browsers:bundle && electron-builder --win --dir"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "mongoose": "^8.8.0",
+    "playwright": "^1.48.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.0.1",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "lucide-react": "^0.460.0",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.15",
+    "vite": "^5.4.11",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.example.adpost4u.automation",
+    "productName": "Adpost4u Desktop Automation",
+    "directories": { "output": "release" },
+    "files": ["electron/**/*", "backend/**/*", "frontend/dist/**/*", "package.json"],
+    "asarUnpack": ["node_modules/playwright-core/.local-browsers/**/*"],
+    "win": { "target": "nsis" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
